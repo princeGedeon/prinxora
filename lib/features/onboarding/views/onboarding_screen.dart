@@ -1,11 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'dart:convert';
+
 import '../../workspace/models/workspace_item.dart';
 import '../../workspace/controllers/workspace_controller.dart';
 import '../../../core/widgets/components.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/widgets/brand_mark.dart';
 import '../controllers/proposal_builder.dart';
+import '../controllers/onboarding_choices.dart';
 import '../../profiles/views/profiles_dialog.dart';
 import '../../settings/views/language_panel.dart';
 
@@ -32,6 +35,8 @@ class _OnboardingState extends State<Onboarding> {
   int step = 0;
   List<WorkspaceItem> proposal = [];
   String? error;
+  final contexts = <String>{}, chosenGoals = <String>{}, routines = <String>{};
+  String rhythm = 'flexible';
   @override
   void initState() {
     super.initState();
@@ -48,7 +53,22 @@ class _OnboardingState extends State<Onboarding> {
 
   void finish({bool skip = false}) {
     try {
-      widget.store.completeOnboarding(name.text.trim(), skip ? [] : proposal);
+      widget.store.completeOnboarding(
+        name.text.trim(),
+        skip ? [] : proposal,
+        preferences: skip
+            ? const {}
+            : {
+                'onboarding.contexts': jsonEncode(contexts.toList()),
+                if (rhythm != 'flexible')
+                  'startHour': switch (rhythm) {
+                    'morning' => '9',
+                    'afternoon' => '14',
+                    _ => '18',
+                  },
+                if (rhythm != 'flexible') 'workdayHours': '3',
+              },
+      );
       widget.onFinished();
     } catch (e) {
       setState(() => error = 'Configuration non enregistrée : $e');
@@ -126,6 +146,34 @@ class _OnboardingState extends State<Onboarding> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       if (step == 0) ...[
+                        Text(
+                          'Quels espaces vous seront utiles ?'.tr(context),
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: 10),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: onboardingContexts
+                              .map(
+                                (choice) => FilterChip(
+                                  label: Text(choice.tr(context)),
+                                  selected: contexts.contains(choice),
+                                  onSelected: (checked) => setState(() {
+                                    checked
+                                        ? contexts.add(choice)
+                                        : contexts.remove(choice);
+                                    chosenGoals.removeWhere(
+                                      (goal) =>
+                                          !suggestedGoals(contexts)
+                                              .contains(goal),
+                                    );
+                                  }),
+                                ),
+                              )
+                              .toList(),
+                        ),
+                        const SizedBox(height: 20),
                         field(
                           name,
                           'Comment vous appeler ?',
@@ -136,16 +184,34 @@ class _OnboardingState extends State<Onboarding> {
                           contextText,
                           'Votre situation, vos ambitions et vos disponibilités',
                           'Décrivez librement votre recherche, votre travail, vos habitudes et les contraintes de votre semaine…',
-                          lines: 7,
+                          lines: 4,
                         ),
                         const Text(
-                          'Ce texte sera conservé dans une note. Cette version ne prétend pas interpréter automatiquement votre récit avec une IA.',
+                          'Votre récit reste dans une note locale. Vous pourrez le sélectionner dans l’Assistant pour demander de l’aide ; rien n’est envoyé ici.',
                         ),
                       ],
                       if (step == 1) ...[
+                        Text(
+                          'Choisissez un point de départ'.tr(context),
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: 10),
+                        ...suggestedGoals(contexts).map(
+                          (goal) => CheckboxListTile(
+                            contentPadding: EdgeInsets.zero,
+                            title: Text(goal.tr(context)),
+                            value: chosenGoals.contains(goal),
+                            onChanged: (v) => setState(() {
+                              v == true
+                                  ? chosenGoals.add(goal)
+                                  : chosenGoals.remove(goal);
+                            }),
+                          ),
+                        ),
+                        const SizedBox(height: 14),
                         field(
                           goals,
-                          'Quels résultats souhaitez-vous atteindre ?',
+                          'Autres objectifs ou précisions',
                           'Un objectif par ligne',
                         ),
                         field(
@@ -158,6 +224,46 @@ class _OnboardingState extends State<Onboarding> {
                           'Quelles sont les prochaines actions concrètes ?',
                           'Une tâche par ligne',
                         ),
+                        Text(
+                          'Des routines à ajouter ?'.tr(context),
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        ...onboardingRoutines.map(
+                          (routine) => CheckboxListTile(
+                            contentPadding: EdgeInsets.zero,
+                            title: Text(routine.tr(context)),
+                            value: routines.contains(routine),
+                            onChanged: (v) => setState(() {
+                              v == true
+                                  ? routines.add(routine)
+                                  : routines.remove(routine);
+                            }),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        DropdownButtonFormField<String>(
+                          initialValue: rhythm,
+                          isExpanded: true,
+                          decoration: InputDecoration(
+                            labelText: 'Créneau indicatif, du lundi au vendredi'
+                                .tr(context),
+                          ),
+                          items: [
+                            for (final entry in {
+                              'flexible':
+                                  'Je réglerai mes disponibilités plus tard',
+                              'morning': 'Matin : 9 h à 12 h',
+                              'afternoon': 'Après-midi : 14 h à 17 h',
+                              'evening': 'Soir : 18 h à 21 h',
+                            }.entries)
+                              DropdownMenuItem(
+                                value: entry.key,
+                                child: Text(entry.value.tr(context)),
+                              ),
+                          ],
+                          onChanged: (v) => setState(() => rhythm = v!),
+                        ),
+                        const SizedBox(height: 16),
                         const Text(
                           'S’il y a un seul objectif, les nouveaux projets lui seront reliés. S’il y a un seul projet, les nouvelles tâches lui seront reliées. Sinon, vous choisirez les liens vous-même.',
                         ),
@@ -207,10 +313,16 @@ class _OnboardingState extends State<Onboarding> {
                           error = null;
                           if (next == 2) {
                             proposal = buildProposal(
-                              goals: goals.text,
+                              goals: mergeChoices(
+                                chosenGoals.map((g) => g.tr(context)),
+                                goals.text,
+                              ),
                               projects: projects.text,
                               tasks: tasks.text,
                               context: contextText.text,
+                              routines: routines
+                                  .map((r) => r.tr(context))
+                                  .toList(),
                             );
                           }
                           step = next;

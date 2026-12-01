@@ -54,8 +54,12 @@ class WorkspaceController extends Notifier<WorkspaceData> {
     reload();
   }
 
-  void completeOnboarding(String name, List<WorkspaceItem> values) {
-    _repository.completeOnboarding(name, values);
+  void completeOnboarding(
+    String name,
+    List<WorkspaceItem> values, {
+    Map<String, String> preferences = const {},
+  }) {
+    _repository.completeOnboarding(name, values, preferences: preferences);
     reload();
   }
 

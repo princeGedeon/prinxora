@@ -1,5 +1,5 @@
 #ifndef AppVersion
-  #define AppVersion "0.1.0"
+  #define AppVersion "0.2.0"
 #endif
 [Setup]
 AppId={{AA35D392-2D53-4B02-AD06-A67466A31E14}
@@ -32,8 +32,8 @@ Name: "desktopicon"; Description: "Créer un raccourci sur le bureau"; Flags: un
 [Files]
 Source: "..\build\windows\x64\runner\Release\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 [Icons]
-Name: "{group}\Prinxora"; Filename: "{app}\prinxora.exe"
-Name: "{autodesktop}\Prinxora"; Filename: "{app}\prinxora.exe"; Tasks: desktopicon
+Name: "{group}\Prinxora"; Filename: "{app}\prinxora.exe"; AppUserModelID: "io.github.princegedeon.prinxora"
+Name: "{autodesktop}\Prinxora"; Filename: "{app}\prinxora.exe"; Tasks: desktopicon; AppUserModelID: "io.github.princegedeon.prinxora"
 [Run]
 Filename: "{app}\prinxora.exe"; Description: "Lancer Prinxora"; Flags: nowait postinstall skipifsilent
 

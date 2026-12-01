@@ -52,7 +52,7 @@ class AppearancePanel extends ConsumerWidget {
                       child: Material(
                         color: preview.surfaceContainerLow,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(palette.radius),
                           side: BorderSide(
                             color: selected
                                 ? Theme.of(context).colorScheme.primary
@@ -61,7 +61,7 @@ class AppearancePanel extends ConsumerWidget {
                           ),
                         ),
                         child: InkWell(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(palette.radius),
                           onTap: () => perform(
                             context,
                             () => controller.selectPalette(palette.id),

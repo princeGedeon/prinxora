@@ -118,6 +118,7 @@ jobs:
           if [[ -f pubspec.yaml ]]; then root=.; else root=pilotresearch; fi
           cd "$root"
           flutter pub get --enforce-lockfile
+          python3 tool/ensure_android_ndk.py 28.2.13676358
           flutter build apk --debug
           version="$(sed -nE 's/^version: *([^+ ]+).*/\1/p' pubspec.yaml)"
           mkdir -p "$GITHUB_WORKSPACE/android-output"
@@ -149,7 +150,7 @@ jobs:
         if: matrix.platform == 'linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libstdc++-12-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libstdc++-12-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libsecret-1-dev
       - name: Build native package
         shell: bash
         env:
@@ -237,5 +238,5 @@ jobs:
         run: |
           set -euo pipefail
           gh release upload "$TAG" release-files/* --clobber
-          printf 'Prinxora local-first workspace.\n\nWindows build: success.\nAndroid test APK job: %s.\nmacOS/Linux jobs: %s.\n\nOnly successfully built files are attached. Android APK is debug-signed for testing, not Google Play. macOS packages are not notarized. Windows installer is not Authenticode-signed. No iOS installable IPA is provided.\n\nIncludes local profiles, five palettes, Pomodoro sounds and a first French/English/Italian/Spanish UI translation pass. AI and system notifications are not yet implemented.\n' "$ANDROID_RESULT" "$NATIVE_RESULT" > release-notes.md
+          printf 'Prinxora local-first workspace.\n\nWindows build: success.\nAndroid test APK job: %s.\nmacOS/Linux jobs: %s.\n\nOnly successfully built files are attached. Android APK is debug-signed for testing, not Google Play. macOS packages are not notarized. Windows installer is not Authenticode-signed. No iOS installable IPA is provided.\n\nIncludes local profiles, five themes, Pomodoro sounds, optional system notifications while the app is running, French/English/Italian/Spanish UI and Genkit chat with personal API keys, OpenAI and local/network Ollama. Guided proposals require approval before saving.\n' "$ANDROID_RESULT" "$NATIVE_RESULT" > release-notes.md
           gh release edit "$TAG" --notes-file release-notes.md

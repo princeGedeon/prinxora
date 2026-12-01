@@ -17,6 +17,7 @@ import '../../profiles/views/profiles_dialog.dart';
 import 'appearance_panel.dart';
 import 'sounds_panel.dart';
 import 'language_panel.dart';
+import '../../notifications/views/notifications_panel.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -48,6 +49,8 @@ class SettingsScreen extends ConsumerWidget {
         const AppearancePanel(),
         const SizedBox(height: 20),
         const SoundsPanel(),
+        const SizedBox(height: 20),
+        const NotificationsPanel(),
         const SizedBox(height: 20),
         Panel(
           child: Column(
@@ -206,14 +209,14 @@ class SettingsScreen extends ConsumerWidget {
                 'Les fonctions ci-dessous ne sont pas encore implémentées. Aucun compte externe n’est connecté et aucune donnée n’est envoyée.',
               ),
               for (final feature in [
-                'Notifications système et récurrences avancées',
+                'Récurrences avancées et rappels application fermée',
                 'Gantt avec dépendances et liens structurés tâches–créneaux',
                 'Connexion Google Calendar et import iCalendar',
                 'Intégration Notion : association des bases, import/export puis synchronisation',
                 'Doctorat, expériences, réunions et publications',
                 'Apprentissage, carrière, financements et rédaction avancée',
                 'Champs personnalisés, documents et références bibliographiques',
-                'IA facultative pour interpréter le texte libre',
+                'Assistants et automatisations avancées au-delà du mode guidé',
               ])
                 ListTile(
                   contentPadding: EdgeInsets.zero,

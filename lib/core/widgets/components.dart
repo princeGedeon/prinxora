@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../../features/workspace/models/workspace_item.dart';
 import '../l10n/app_strings.dart';
+import '../../app/theme/workspace_style.dart';
 
 const accent = Color(0xFFB4A3FF);
 const mint = Color(0xFF6ACCB2);
@@ -33,7 +34,9 @@ class Panel extends StatelessWidget {
   Widget build(BuildContext context) => Material(
     color: Theme.of(context).colorScheme.surfaceContainerLow,
     shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(
+        Theme.of(context).extension<WorkspaceStyle>()?.radius ?? 16,
+      ),
       side: BorderSide(
         color: Theme.of(context).dividerColor.withValues(alpha: .12),
       ),

@@ -63,7 +63,11 @@ class WorkspaceRepository {
       _database.setSetting(entry.key, entry.value);
     }
   });
-  void completeOnboarding(String name, List<WorkspaceItem> values) {
+  void completeOnboarding(
+    String name,
+    List<WorkspaceItem> values, {
+    Map<String, String> preferences = const {},
+  }) {
     _validateBatch(values);
     _database.transaction(() {
       for (final item in values) {
@@ -71,6 +75,9 @@ class WorkspaceRepository {
       }
       _database.setSetting('name', name);
       _database.setSetting('onboarded', 'true');
+      for (final entry in preferences.entries) {
+        _database.setSetting(entry.key, entry.value);
+      }
     });
   }
 

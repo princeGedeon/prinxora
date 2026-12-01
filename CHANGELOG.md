@@ -1,5 +1,20 @@
 # Historique
 
+## 0.2.0
+
+Notifications système facultatives par profil : fin de phase Pomodoro,
+échéances proches, test, catégories et masquage des titres. Déduplication
+persistante et absence de rappels anciens en rafale. Fonctionne application ouverte.
+
+Assistant Genkit avec clés personnelles dans le coffre système, OpenAI, Ollama,
+Gemini, Anthropic et endpoints compatibles. Choix et changement de modèle,
+contexte sélectionné, conversation locale, brouillons modifiables et validation
+avant écriture. Ollama accepte une adresse IP privée avec confirmation HTTP.
+
+Cinq thèmes nommés Classique, Afro, Forêt, Océan et Néo, formes et titres distincts.
+Questionnaire avec choix multiples, suggestions contextuelles, routines et champs
+libres. Disponibilités indicatives enregistrées. README raccourci.
+
 ## 0.1.0
 
 Choix de langue par profil : français, anglais, italien et espagnol. Traduction

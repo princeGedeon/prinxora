@@ -99,7 +99,7 @@ class _SoundsPanelState extends ConsumerState<SoundsPanel> {
           ),
           const SizedBox(height: 12),
           const Text(
-            'Sous Windows, les sons fonctionnent tant que Prinxora est ouverte, même réduite. Sur mobile, le système peut suspendre l’application en arrière-plan. Les alertes application fermée et les notifications système restent à ajouter. Le volume et le mode silencieux de votre appareil s’appliquent aussi.',
+            'Sous Windows, les sons fonctionnent tant que Prinxora est ouverte, même réduite. Sur mobile, le système peut suspendre l’application en arrière-plan. Les alertes application fermée restent à ajouter. Les notifications visuelles se règlent dans la section suivante. Le volume et le mode silencieux de votre appareil s’appliquent aussi.',
             style: TextStyle(fontSize: 12),
           ),
         ],

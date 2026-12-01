@@ -33,6 +33,12 @@ Les relations multiples, sous-tâches et dépendances demanderont des migrations
 
 ## Riverpod
 
+L’assistant facultatif est isolé dans `features/assistant/`. Genkit assure la
+génération et les interruptions d’outils ; les règles de création et de planning
+restent dans le domaine applicatif. Une proposition n’est persistée qu’après
+validation humaine. Le coffre système est séparé du repository SQLite. Les
+requêtes et réponses tardives sont invalidées à la fermeture de leur portée.
+
 Le registre des profils est géré par `features/profiles/` (modèle, repository,
 contrôleur et dialogues). `app/profile_host.dart` ouvre une portée Riverpod
 distincte et une connexion SQLite pour chaque session de profil. Les providers
@@ -67,7 +73,7 @@ l’indexation de bibliothèques documentaires volumineuses.
 
 ## Limites assumées
 
-Pas de backend, synchronisation, chiffrement, traitement IA, notifications OS ou
+Pas de backend obligatoire, synchronisation, chiffrement de base ou
 service permanent. Le scheduler ne modifie pas les échéances et ne prend pas
 encore en compte de dépendances. Les liaisons séance–tâche utilisent un marqueur
 interne provisoire dans le texte ; les remplacer par une relation structurée

@@ -58,6 +58,8 @@ class BackupService {
         throw const FormatException('État Pomodoro de la sauvegarde invalide.');
       }
     }
+    // Permission belongs to this device/session, not to an imported backup.
+    preferences['notifications.enabled'] = 'false';
     restored['settings'] = preferences;
     final safetyPath = p.join(
       p.dirname(databasePath),

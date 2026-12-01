@@ -15,6 +15,7 @@ import '../features/profiles/views/profiles_dialog.dart';
 
 const navigation = <(String, String, IconData)>[
   ('/', 'Vue d’ensemble', Icons.space_dashboard_outlined),
+  ('/assistant', 'Assistant', Icons.chat_bubble_outline_rounded),
   ('/goals', 'Objectifs', Icons.flag_outlined),
   ('/projects', 'Projets', Icons.folder_outlined),
   ('/tasks', 'Tâches', Icons.check_circle_outline),
@@ -233,7 +234,7 @@ class _Sidebar extends StatelessWidget {
               ),
               SizedBox(height: 7),
               Text(
-                'SQLite local · version 0.1.0',
+                'SQLite local · version 0.2.0',
                 style: TextStyle(fontSize: 11),
               ),
             ],

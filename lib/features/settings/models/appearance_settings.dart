@@ -10,12 +10,19 @@ class AppPalette {
   );
   final String id, name, description;
   final int seed, accent, lightSurface, darkSurface;
+  double get radius => switch (id) {
+    'terre_indigo' => 22,
+    'foret_cuivre' => 14,
+    'soleil_ocean' => 26,
+    'neo' => 5,
+    _ => 16,
+  };
 }
 
 const appPalettes = <AppPalette>[
   AppPalette(
     'prinxora',
-    'Prinxora',
+    'Classique',
     'Ardoise, lavande et vert doux.',
     0xFF7861CC,
     0xFF247E6C,
@@ -24,7 +31,7 @@ const appPalettes = <AppPalette>[
   ),
   AppPalette(
     'terre_indigo',
-    'Terre & Indigo',
+    'Afro',
     'Indigo profond, terre cuite et sable.',
     0xFF4B4AA0,
     0xFFA65A38,
@@ -33,7 +40,7 @@ const appPalettes = <AppPalette>[
   ),
   AppPalette(
     'foret_cuivre',
-    'Forêt & Cuivre',
+    'Forêt',
     'Vert forestier, cuivre et nuances végétales.',
     0xFF26715D,
     0xFFA75B38,
@@ -42,7 +49,7 @@ const appPalettes = <AppPalette>[
   ),
   AppPalette(
     'soleil_ocean',
-    'Soleil & Océan',
+    'Océan',
     'Bleu océan, ocre solaire et lumière douce.',
     0xFF096C8F,
     0xFFA15E00,

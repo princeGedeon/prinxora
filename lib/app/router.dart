@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/dashboard/views/dashboard_screen.dart';
+import '../features/assistant/views/assistant_screen.dart';
 import '../features/knowledge/views/notes_screen.dart';
 import '../features/onboarding/views/onboarding_screen.dart';
 import '../features/planning/views/planning_screen.dart';
@@ -47,6 +48,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state, child) =>
             WorkspaceShell(path: state.uri.path, child: child),
         routes: [
+          GoRoute(
+            path: '/assistant',
+            builder: (_, state) => const PageViewport(child: AssistantScreen()),
+          ),
           GoRoute(
             path: '/',
             builder: (_, state) => const PageViewport(child: DashboardScreen()),

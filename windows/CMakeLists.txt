@@ -2,6 +2,10 @@
 cmake_minimum_required(VERSION 3.14)
 project(prinxora LANGUAGES CXX)
 
+# Native FFI plugins may compile several sources against one MSVC PDB.
+# Serialize PDB writes without disabling parallel compilation.
+add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/FS>")
+
 # The name of the executable created for the application. Change this to change
 # the on-disk name of your application.
 set(BINARY_NAME "prinxora")

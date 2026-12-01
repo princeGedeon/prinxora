@@ -1,5 +1,9 @@
 # Données et sauvegardes
 
+L’application Android désactive sa sauvegarde automatique standard. Utiliser
+l’export JSON avant une désinstallation ou un transfert. Les clés API ne sont
+pas incluses dans cet export ; elles doivent être renseignées sur chaque appareil.
+
 ## Profils locaux
 
 Le fichier `profiles.sqlite` contient uniquement le registre des profils et

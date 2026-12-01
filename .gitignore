@@ -58,6 +58,8 @@ app.*.map.json
 android/key.properties
 .env
 .env.*
+**/.kotlin/
+*.salive
 
 # Local specification documents and manual user exports (not public source)
 /*_Cahier_des_charges_complet_v1.pdf

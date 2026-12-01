@@ -8,10 +8,15 @@ import '../../../core/providers.dart';
 import '../models/focus_state.dart';
 import '../../settings/controllers/sound_controller.dart';
 import '../../settings/models/sound_settings.dart';
+import '../../notifications/controllers/notification_controller.dart';
 
 final focusControllerProvider = NotifierProvider<FocusController, FocusState>(
   FocusController.new,
-  dependencies: [workspaceRepositoryProvider, soundControllerProvider],
+  dependencies: [
+    workspaceRepositoryProvider,
+    soundControllerProvider,
+    notificationControllerProvider,
+  ],
 );
 
 class FocusController extends Notifier<FocusState> {
@@ -113,6 +118,7 @@ class FocusController extends Notifier<FocusState> {
       return;
     }
     final finished = FocusCue.values.byName(state.phase);
+    final occurrence = state.deadline!.toUtc().toIso8601String();
     final completed = state.completed + (state.phase == 'work' ? 1 : 0);
     final phase = state.phase == 'work'
         ? (completed % state.cycles == 0 ? 'long' : 'short')
@@ -139,6 +145,18 @@ class FocusController extends Notifier<FocusState> {
           );
         }
       }),
+    );
+    unawaited(
+      ref
+          .read(notificationControllerProvider)
+          .phaseFinished(finished, occurrence)
+          .catchError((Object _) {
+            if (ref.mounted) {
+              state = state.withError(
+                'Phase terminée. La notification n’a pas pu être affichée ; vérifiez les permissions système.',
+              );
+            }
+          }),
     );
   }
 }

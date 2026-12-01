@@ -6,13 +6,14 @@ Dans **Paramètres → Cinq palettes, votre ambiance** :
 
 | Palette | Couleurs de départ |
 | --- | --- |
-| Prinxora | Ardoise, lavande et vert doux |
-| Terre & Indigo | Indigo, terre cuite et sable |
-| Forêt & Cuivre | Vert forestier et cuivre |
-| Soleil & Océan | Bleu océan et ocre solaire |
+| Classique | Ardoise, lavande et vert doux |
+| Afro | Indigo, terre cuite et sable, surfaces arrondies et titres à empattements |
+| Forêt | Vert forestier et cuivre |
+| Océan | Bleu océan et ocre solaire, surfaces plus souples |
 | Néo | Violet et turquoise |
 
-Les inspirations naturelles ne prétendent pas représenter toutes les cultures
+Les formes, boutons et titres changent aussi selon le thème ; Néo utilise des
+angles plus nets et des titres monospace. Les inspirations naturelles ne prétendent pas représenter toutes les cultures
 africaines par une seule esthétique. Chaque palette possède un **mode clair et
 un mode sombre**. On peut suivre le système sans changer de palette.
 
@@ -64,6 +65,7 @@ périphérique et le mélangeur Windows.
 Sous Windows, la fenêtre peut être réduite mais le programme doit rester ouvert.
 Si le PC dort, l’alerte ne sera pas jouée pendant la veille ; l’état est rattrapé
 à la reprise. Sur Android/iOS, les suspensions d’arrière-plan restent à gérer et
-à tester sur appareils réels. Pas encore de notifications système ou d’alertes
-application fermée. Les préférences sonores ne contournent pas le volume système,
+à tester sur appareils réels. Pas encore d’alertes application fermée.
+Les notifications visuelles se règlent séparément dans
+Paramètres (voir [notifications](notifications.md)). Les préférences sonores ne contournent pas le volume système,
 le périphérique de sortie, les permissions ou le mode silencieux de l’OS.

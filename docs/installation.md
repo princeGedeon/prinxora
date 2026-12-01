@@ -107,7 +107,7 @@ Si le job Linux réussit, un **deb Ubuntu 24.04 x64** et une archive tar.gz sont
 proposés. Pour le deb, depuis le dossier contenant le fichier :
 
 ```bash
-sudo apt install ./Prinxora-0.1.0-linux-amd64.deb
+sudo apt install ./Prinxora-0.2.0-linux-amd64.deb
 prinxora
 ```
 
@@ -154,7 +154,7 @@ les environnements desktop ciblés.
 
 ## Android
 
-L’asset **`Prinxora-0.1.0-android-test.apk`**, lorsque le job réussit, est un APK
+L’asset **`Prinxora-0.2.0-android-test.apk`**, lorsque le job réussit, est un APK
 de test signé avec une clé debug, pas un APK de production Google Play. Le
 télécharger sur le téléphone, autoriser ponctuellement l’installation depuis
 la source choisie, ouvrir le fichier puis confirmer l’installation. Pas besoin

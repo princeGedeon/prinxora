@@ -6,6 +6,7 @@ List<WorkspaceItem> buildProposal({
   required String projects,
   required String tasks,
   required String context,
+  List<String> routines = const [],
 }) {
   List<String> lines(String text) => text
       .split('\n')
@@ -25,6 +26,9 @@ List<WorkspaceItem> buildProposal({
       )
       .toList();
   return [
+    ...routines.map(
+      (title) => WorkspaceItem(kind: ItemKind.routine, title: title),
+    ),
     ...goalItems,
     ...projectItems,
     ...lines(tasks).map(

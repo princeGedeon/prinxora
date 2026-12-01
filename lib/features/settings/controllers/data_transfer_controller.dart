@@ -8,6 +8,7 @@ import '../../pomodoro/controllers/focus_controller.dart';
 import '../../workspace/controllers/workspace_controller.dart';
 import '../../workspace/models/workspace_item.dart';
 import '../../profiles/controllers/profiles_controller.dart';
+import '../../assistant/controllers/assistant_controller.dart';
 
 final fileExportServiceProvider = Provider<FileExportService>(
   (ref) => FileExportService(),
@@ -19,6 +20,7 @@ final dataTransferControllerProvider = Provider<DataTransferController>(
     backupServiceProvider,
     focusControllerProvider,
     profileIdentityProvider,
+    assistantControllerProvider,
   ],
 );
 
@@ -62,6 +64,8 @@ class DataTransferController {
 
   Future<String> restore(BackupPreview preview) =>
       ref.read(sessionActivityProvider).protect(() async {
+        // Stop a pending response before the underlying workspace is replaced.
+        ref.invalidate(assistantControllerProvider);
         final path = await ref.read(backupServiceProvider).restore(preview);
         ref.invalidate(focusControllerProvider);
         ref.read(workspaceControllerProvider.notifier).reload();

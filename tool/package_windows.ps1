@@ -1,10 +1,14 @@
-param([string]$Version = '0.1.0', [string]$InnoCompiler = '')
+param([string]$Version = '0.2.0', [string]$InnoCompiler = '')
 $ErrorActionPreference = 'Stop'
 if ($Version -notmatch '^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$') { throw 'Version invalide.' }
 $Root = Split-Path $PSScriptRoot -Parent
 $Release = Join-Path $Root 'build\windows\x64\runner\Release'
 $Output = Join-Path $Root 'dist'
 if (!(Test-Path (Join-Path $Release 'prinxora.exe'))) { throw 'Compile first: flutter build windows --release' }
+$BinaryVersion = (Get-Item (Join-Path $Release 'prinxora.exe')).VersionInfo.ProductVersion.Trim()
+if ($BinaryVersion -notmatch ('^' + [regex]::Escape($Version) + '(?:[+.].*)?$')) {
+  throw "Release binary version '$BinaryVersion' does not match '$Version'. Rebuild Windows before packaging."
+}
 New-Item -ItemType Directory -Force $Output | Out-Null
 # Bundle the MSVC runtime app-locally when the build machine provides it.
 $VSWhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
@@ -36,7 +40,7 @@ if ($Compiler) {
   & $Compiler "/DAppVersion=$Version" (Join-Path $PSScriptRoot 'windows-installer.iss')
   if ($LASTEXITCODE -ne 0) { throw 'Installer build failed.' }
 } else { Write-Warning 'Inno Setup not found: portable archive created, installer skipped.' }
-Get-ChildItem $Output -File | Where-Object { $_.Extension -in '.zip', '.exe' } | ForEach-Object {
+Get-ChildItem $Output -File | Where-Object { $_.Name -like "Prinxora-$Version-*" -and $_.Extension -in '.zip', '.exe' } | ForEach-Object {
   $Hash = Get-FileHash $_.FullName -Algorithm SHA256
   "$($Hash.Hash.ToLower())  $($_.Name)"
 } | Set-Content (Join-Path $Output 'SHA256SUMS.txt') -Encoding ascii
