@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+  <title id="title">Prinxora — une ambition, un chemin</title>
+  <rect width="1024" height="1024" fill="#171D2C"/>
+  <path fill="#B4A3FF" fill-rule="evenodd" d="M288 776V248H530C668 248 746 320 746 434S662 622 530 622H400V776ZM400 354V516H526C598 516 634 488 634 434S598 354 526 354Z"/>
+  <path d="M470 738L568 660L662 710L782 560" fill="none" stroke="#6ACCB2" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="782" cy="560" r="30" fill="#6ACCB2"/>
+</svg>

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Prinxora
+Comment=Organisation personnelle et recherche, hors connexion
+Exec=prinxora
+Icon=io.github.princegedeon.prinxora
+Terminal=false
+Categories=Office;ProjectManagement;
+StartupWMClass=io.github.princegedeon.prinxora

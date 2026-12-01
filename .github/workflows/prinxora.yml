@@ -1,0 +1,125 @@
+name: Prinxora Windows
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+    paths:
+      - 'pilotresearch/**'
+      - '.github/workflows/prinxora.yml'
+      - 'lib/**'
+      - 'test/**'
+      - 'tool/**'
+      - 'windows/**'
+      - 'assets/**'
+      - 'pubspec.*'
+      - 'analysis_options.yaml'
+  pull_request:
+    paths:
+      - 'pilotresearch/**'
+      - '.github/workflows/prinxora.yml'
+      - 'lib/**'
+      - 'test/**'
+      - 'tool/**'
+      - 'windows/**'
+      - 'assets/**'
+      - 'pubspec.*'
+      - 'analysis_options.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prinxora-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Locate Flutter project
+        id: project
+        shell: pwsh
+        run: |
+          $dir = if (Test-Path 'pubspec.yaml') { '.' } elseif (Test-Path 'pilotresearch/pubspec.yaml') { 'pilotresearch' } else { throw 'Projet Prinxora absent.' }
+          "dir=$dir" >> $env:GITHUB_OUTPUT
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+      - name: Resolve locked dependencies
+        working-directory: ${{ steps.project.outputs.dir }}
+        run: flutter pub get --enforce-lockfile
+      - name: Check release version
+        id: version
+        working-directory: ${{ steps.project.outputs.dir }}
+        shell: pwsh
+        run: |
+          $line = Get-Content pubspec.yaml | Where-Object { $_ -match '^version:\s*(.+)$' }
+          if ($line -notmatch '^version:\s*([^+\s]+)') { throw 'Version absente.' }
+          $version = $Matches[1]
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$version") { throw 'Le tag et pubspec.yaml ne correspondent pas.' }
+          "value=$version" >> $env:GITHUB_OUTPUT
+      - name: Formatting
+        working-directory: ${{ steps.project.outputs.dir }}
+        run: dart format --output=none --set-exit-if-changed lib test
+      - name: Static analysis
+        working-directory: ${{ steps.project.outputs.dir }}
+        run: flutter analyze --fatal-infos
+      - name: Unit and widget tests
+        working-directory: ${{ steps.project.outputs.dir }}
+        run: flutter test
+      - name: Build Windows
+        working-directory: ${{ steps.project.outputs.dir }}
+        run: flutter build windows --release
+      - name: Ensure installer compiler
+        shell: pwsh
+        run: |
+          if (!(Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup --version=6.7.4 --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Installation Inno Setup échouée.' }
+          }
+      - name: Package complete application
+        working-directory: ${{ steps.project.outputs.dir }}
+        shell: pwsh
+        run: |
+          ./tool/package_windows.ps1 -Version '${{ steps.version.outputs.value }}'
+          if (!(Get-ChildItem dist/*-setup.exe)) { throw 'Installateur absent.' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Prinxora-windows-x64
+          path: ${{ steps.project.outputs.dir }}/dist/*
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: windows
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Prinxora-windows-x64
+          path: release-files
+      - name: Publish tested build outputs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-files/* --clobber
+          else
+            extra=()
+            if [[ "$TAG" == *-* ]]; then extra+=(--prerelease); fi
+            gh release create "$TAG" release-files/* --verify-tag --generate-notes --title "Prinxora $TAG" "${extra[@]}"
+          fi
