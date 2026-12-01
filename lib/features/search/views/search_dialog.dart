@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/widgets/components.dart';
+import '../../../core/l10n/app_strings.dart';
 import '../../workspace/controllers/workspace_controller.dart';
 import '../../workspace/models/workspace_item.dart';
 
@@ -29,7 +30,7 @@ class _SearchDialogState extends ConsumerState<SearchDialog> {
         .take(40)
         .toList();
     return AlertDialog(
-      title: const Text('Retrouver une idée, un projet, une action'),
+      title: Text('Retrouver une idée, un projet, une action'.tr(context)),
       content: SizedBox(
         width: 650,
         height: 430,
@@ -37,23 +38,25 @@ class _SearchDialogState extends ConsumerState<SearchDialog> {
           children: [
             TextField(
               autofocus: true,
-              decoration: const InputDecoration(
-                hintText: 'Rechercher dans les titres et les textes',
-                prefixIcon: Icon(Icons.search),
+              decoration: InputDecoration(
+                hintText: 'Rechercher dans les titres et les textes'.tr(
+                  context,
+                ),
+                prefixIcon: const Icon(Icons.search),
               ),
               onChanged: (v) => setState(() => query = v),
             ),
             const SizedBox(height: 15),
             Expanded(
               child: results.isEmpty
-                  ? const Center(child: Text('Aucun résultat.'))
+                  ? Center(child: Text('Aucun résultat.'.tr(context)))
                   : ListView(
                       children: results
                           .map(
                             (i) => ListTile(
                               leading: Icon(kindIcon(i.kind)),
                               title: Text(i.title),
-                              subtitle: Text(i.kind.label),
+                              subtitle: Text(i.kind.label.tr(context)),
                               onTap: () => widget.onOpen(i),
                             ),
                           )
@@ -66,7 +69,7 @@ class _SearchDialogState extends ConsumerState<SearchDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Fermer'),
+          child: Text('Fermer'.tr(context)),
         ),
       ],
     );

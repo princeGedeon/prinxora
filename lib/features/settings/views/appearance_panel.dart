@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/app_theme.dart';
 import '../../../core/widgets/components.dart';
+import '../../../core/l10n/app_strings.dart';
 import '../../workspace/views/workspace_widgets.dart';
 import '../controllers/appearance_controller.dart';
 import '../models/appearance_settings.dart';
@@ -18,7 +19,7 @@ class AppearancePanel extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Cinq palettes, votre ambiance',
+            'Cinq palettes, votre ambiance'.tr(context),
             style: Theme.of(context).textTheme.titleLarge,
           ),
           const SizedBox(height: 10),
@@ -141,16 +142,22 @@ class AppearancePanel extends ConsumerWidget {
             key: ValueKey(settings.mode),
             initialValue: settings.mode,
             isExpanded: true,
-            decoration: const InputDecoration(
-              labelText: 'Luminosité, indépendante de la palette',
+            decoration: InputDecoration(
+              labelText: 'Luminosité, indépendante de la palette'.tr(context),
             ),
-            items: const [
+            items: [
               DropdownMenuItem(
                 value: 'system',
-                child: Text('Suivre le système'),
+                child: Text('Suivre le système'.tr(context)),
               ),
-              DropdownMenuItem(value: 'light', child: Text('Clair')),
-              DropdownMenuItem(value: 'dark', child: Text('Sombre')),
+              DropdownMenuItem(
+                value: 'light',
+                child: Text('Clair'.tr(context)),
+              ),
+              DropdownMenuItem(
+                value: 'dark',
+                child: Text('Sombre'.tr(context)),
+              ),
             ],
             onChanged: (v) => perform(context, () => controller.setMode(v!)),
           ),
@@ -165,11 +172,11 @@ class AppearancePanel extends ConsumerWidget {
                   builder: (_) => const _AccentDialog(),
                 ),
                 icon: const Icon(Icons.palette_outlined),
-                label: const Text('Personnaliser l’accent'),
+                label: Text('Personnaliser l’accent'.tr(context)),
               ),
               TextButton(
                 onPressed: () => perform(context, controller.reset),
-                child: const Text('Réinitialiser l’apparence'),
+                child: Text('Réinitialiser l’apparence'.tr(context)),
               ),
             ],
           ),
@@ -213,7 +220,7 @@ class _AccentDialogState extends ConsumerState<_AccentDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: const Text('Couleur d’accent'),
+    title: Text('Couleur d’accent'.tr(context)),
     content: SizedBox(
       width: 400,
       child: Form(
@@ -225,8 +232,8 @@ class _AccentDialogState extends ConsumerState<_AccentDialog> {
               controller: input,
               autofocus: true,
               maxLength: 7,
-              decoration: const InputDecoration(
-                labelText: 'Code hexadécimal',
+              decoration: InputDecoration(
+                labelText: 'Code hexadécimal'.tr(context),
                 hintText: '#7861CC',
               ),
               validator: (v) =>
@@ -245,7 +252,7 @@ class _AccentDialogState extends ConsumerState<_AccentDialog> {
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: const Text('Annuler'),
+        child: Text('Annuler'.tr(context)),
       ),
       FilledButton(
         onPressed: () {
@@ -257,7 +264,7 @@ class _AccentDialogState extends ConsumerState<_AccentDialog> {
             Navigator.pop(context);
           });
         },
-        child: const Text('Appliquer'),
+        child: Text('Appliquer'.tr(context)),
       ),
     ],
   );

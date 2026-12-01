@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/widgets/components.dart';
+import '../core/l10n/app_strings.dart';
 import '../core/widgets/brand_mark.dart';
 import '../features/search/views/search_dialog.dart';
 import '../features/workspace/controllers/workspace_controller.dart';
@@ -74,7 +75,7 @@ class WorkspaceShell extends ConsumerWidget {
                               if (!desktop)
                                 Builder(
                                   builder: (context) => IconButton(
-                                    tooltip: 'Navigation',
+                                    tooltip: 'Navigation'.tr(context),
                                     onPressed: () =>
                                         Scaffold.of(context).openDrawer(),
                                     icon: const Icon(Icons.menu),
@@ -82,7 +83,7 @@ class WorkspaceShell extends ConsumerWidget {
                                 ),
                               Expanded(
                                 child: Text(
-                                  entry.$2,
+                                  entry.$2.tr(context),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
@@ -91,12 +92,12 @@ class WorkspaceShell extends ConsumerWidget {
                                 ),
                               ),
                               IconButton(
-                                tooltip: 'Rechercher (Ctrl+K)',
+                                tooltip: 'Rechercher (Ctrl+K)'.tr(context),
                                 onPressed: search,
                                 icon: const Icon(Icons.search_rounded),
                               ),
                               IconButton(
-                                tooltip: 'Changer le thème',
+                                tooltip: 'Changer le thème'.tr(context),
                                 onPressed: () => perform(
                                   context,
                                   () => controller.preference(
@@ -194,7 +195,7 @@ class _Sidebar extends StatelessWidget {
                     ),
                     leading: Icon(navigation[i].$3, size: 20),
                     title: Text(
-                      navigation[i].$2,
+                      navigation[i].$2.tr(context),
                       style: const TextStyle(fontSize: 13),
                     ),
                     dense: true,

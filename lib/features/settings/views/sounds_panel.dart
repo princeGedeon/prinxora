@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/widgets/async_action.dart';
 import '../../../core/widgets/components.dart';
+import '../../../core/l10n/app_strings.dart';
 import '../../workspace/views/workspace_widgets.dart';
 import '../controllers/sound_controller.dart';
 import '../models/sound_settings.dart';
@@ -26,7 +27,7 @@ class _SoundsPanelState extends ConsumerState<SoundsPanel> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Sons du Pomodoro',
+            'Sons du Pomodoro'.tr(context),
             style: Theme.of(context).textTheme.titleLarge,
           ),
           const SizedBox(height: 8),
@@ -36,11 +37,11 @@ class _SoundsPanelState extends ConsumerState<SoundsPanel> {
           const SizedBox(height: 12),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            title: const Text('Activer les sons de fin de phase'),
+            title: Text('Activer les sons de fin de phase'.tr(context)),
             subtitle: Text(
               settings.enabled
-                  ? 'Sons autorisés pour ce profil'
-                  : 'Mode silencieux',
+                  ? 'Sons autorisés pour ce profil'.tr(context)
+                  : 'Mode silencieux'.tr(context),
             ),
             value: settings.enabled,
             onChanged: (v) => perform(context, () => controller.setEnabled(v)),
@@ -50,10 +51,13 @@ class _SoundsPanelState extends ConsumerState<SoundsPanel> {
             key: ValueKey(settings.style),
             initialValue: settings.style,
             isExpanded: true,
-            decoration: const InputDecoration(labelText: 'Sonnerie'),
+            decoration: InputDecoration(labelText: 'Sonnerie'.tr(context)),
             items: soundStyles.entries
                 .map(
-                  (s) => DropdownMenuItem(value: s.key, child: Text(s.value)),
+                  (s) => DropdownMenuItem(
+                    value: s.key,
+                    child: Text(s.value.tr(context)),
+                  ),
                 )
                 .toList(),
             onChanged: (v) => perform(context, () => controller.setStyle(v!)),
@@ -90,7 +94,7 @@ class _SoundsPanelState extends ConsumerState<SoundsPanel> {
                       }
                     },
               icon: const Icon(Icons.volume_up_outlined),
-              label: Text(testing ? 'Lecture…' : 'Tester le son'),
+              label: Text((testing ? 'Lecture…' : 'Tester le son').tr(context)),
             ),
           ),
           const SizedBox(height: 12),

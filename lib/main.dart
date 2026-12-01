@@ -12,7 +12,7 @@ import 'features/profiles/repositories/profiles_repository.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await initializeDateFormatting('fr_FR');
+  await initializeDateFormatting();
   try {
     final directory = await getApplicationSupportDirectory();
     await Directory(directory.path).create(recursive: true);

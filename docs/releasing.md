@@ -8,7 +8,12 @@ projet est réutilisé dans un dépôt parent.
 
 - Push/pull request concernant Prinxora : formatage, analyse et tests sous
   Windows, compilation, archive portable, installateur et SHA-256 en artifacts.
-- Tag `v0.1.0` : mêmes contrôles puis GitHub Release avec les fichiers Windows.
+- Tag `v0.1.0` : mêmes contrôles puis GitHub Release avec les fichiers construits
+  avec succès : Windows, APK de test Android, Linux tar.gz/deb, macOS ZIP/DMG.
+  Les jobs non-Windows sont isolés : leur échec est indiqué et ne bloque pas une
+  release Windows réussie. Un fichier absent n’est pas annoncé comme disponible.
+  La release est publiée dès que Windows réussit ; les assets supplémentaires
+  sont ajoutés après la fin des jobs Android/macOS/Linux.
 - Exécution manuelle : construction Windows sans publication de release.
 
 Avant un tag, modifier `version` dans `pubspec.yaml` et vérifier que la partie

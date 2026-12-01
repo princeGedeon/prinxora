@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/providers.dart';
 import '../../../core/app_identity.dart';
+import '../../../core/l10n/app_strings.dart';
 import '../../../core/widgets/async_action.dart';
 import '../../../core/widgets/components.dart';
 import '../../workspace/controllers/workspace_controller.dart';
@@ -15,6 +16,7 @@ import '../controllers/data_transfer_controller.dart';
 import '../../profiles/views/profiles_dialog.dart';
 import 'appearance_panel.dart';
 import 'sounds_panel.dart';
+import 'language_panel.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -41,6 +43,8 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 20),
         ],
+        const LanguagePanel(),
+        const SizedBox(height: 20),
         const AppearancePanel(),
         const SizedBox(height: 20),
         const SoundsPanel(),
@@ -50,7 +54,7 @@ class SettingsScreen extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Configuration et disponibilités',
+                'Configuration et disponibilités'.tr(context),
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               const SizedBox(height: 16),
@@ -62,7 +66,9 @@ class SettingsScreen extends ConsumerWidget {
                   OutlinedButton.icon(
                     onPressed: () => context.go('/onboarding'),
                     icon: const Icon(Icons.auto_awesome_outlined),
-                    label: const Text('Questionnaire de nouveaux projets'),
+                    label: Text(
+                      'Questionnaire de nouveaux projets'.tr(context),
+                    ),
                   ),
                   OutlinedButton.icon(
                     onPressed: () => showDialog<void>(
@@ -70,7 +76,7 @@ class SettingsScreen extends ConsumerWidget {
                       builder: (_) => const AvailabilityDialog(),
                     ),
                     icon: const Icon(Icons.schedule),
-                    label: const Text('Disponibilités du planning'),
+                    label: Text('Disponibilités du planning'.tr(context)),
                   ),
                 ],
               ),
@@ -83,7 +89,7 @@ class SettingsScreen extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Sauvegardes et exports',
+                'Sauvegardes et exports'.tr(context),
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               const SizedBox(height: 12),
@@ -98,7 +104,7 @@ class SettingsScreen extends ConsumerWidget {
                   FilledButton.icon(
                     onPressed: () => export('json'),
                     icon: const Icon(Icons.save_outlined),
-                    label: const Text('Sauvegarder'),
+                    label: Text('Sauvegarder'.tr(context)),
                   ),
                   OutlinedButton.icon(
                     onPressed: () => runAction(context, () async {
@@ -121,15 +127,15 @@ class SettingsScreen extends ConsumerWidget {
                       return 'Restauration terminée. État précédent : $path';
                     }),
                     icon: const Icon(Icons.restore),
-                    label: const Text('Restaurer'),
+                    label: Text('Restaurer'.tr(context)),
                   ),
                   OutlinedButton(
                     onPressed: () => export('csv'),
-                    child: const Text('Exporter CSV'),
+                    child: Text('Exporter CSV'.tr(context)),
                   ),
                   OutlinedButton(
                     onPressed: () => export('ics'),
-                    child: const Text('Exporter calendrier .ics'),
+                    child: Text('Exporter calendrier .ics'.tr(context)),
                   ),
                 ],
               ),
@@ -150,24 +156,27 @@ class SettingsScreen extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('Archives', style: Theme.of(context).textTheme.titleMedium),
+              Text(
+                'Archives'.tr(context),
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
               if (controller.items.every((i) => i.status != 'archived'))
-                const Padding(
+                Padding(
                   padding: EdgeInsets.only(top: 12),
-                  child: Text('Aucun élément archivé.'),
+                  child: Text('Aucun élément archivé.'.tr(context)),
                 ),
               ...controller.items
                   .where((i) => i.status == 'archived')
                   .map(
                     (i) => ListTile(
                       title: Text(i.title),
-                      subtitle: Text(i.kind.label),
+                      subtitle: Text(i.kind.label.tr(context)),
                       trailing: TextButton(
                         onPressed: () => perform(
                           context,
                           () => controller.save(i.withStatus('todo')),
                         ),
-                        child: const Text('Restaurer'),
+                        child: Text('Restaurer'.tr(context)),
                       ),
                     ),
                   ),
@@ -189,7 +198,7 @@ class SettingsScreen extends ConsumerWidget {
               const SelectableText(AppIdentity.website),
               const SizedBox(height: 24),
               Text(
-                'Ce qui viendra ensuite',
+                'Ce qui viendra ensuite'.tr(context),
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               const SizedBox(height: 12),
@@ -210,9 +219,9 @@ class SettingsScreen extends ConsumerWidget {
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.schedule_outlined, size: 19),
                   title: Text(feature, style: const TextStyle(fontSize: 13)),
-                  subtitle: const Text(
-                    'À venir',
-                    style: TextStyle(fontSize: 11),
+                  subtitle: Text(
+                    'À venir'.tr(context),
+                    style: const TextStyle(fontSize: 11),
                   ),
                 ),
             ],

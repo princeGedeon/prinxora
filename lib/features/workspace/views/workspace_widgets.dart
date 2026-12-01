@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/widgets/components.dart';
+import '../../../core/l10n/app_strings.dart';
 import '../controllers/workspace_controller.dart';
 import '../models/workspace_item.dart';
 import 'item_editor.dart';
@@ -23,7 +24,11 @@ class AddItemButton extends ConsumerWidget {
     onPressed: () =>
         editItem(context, ref.read(workspaceControllerProvider.notifier), kind),
     icon: const Icon(Icons.add, size: 19),
-    label: Text('Créer · ${kind.label.toLowerCase()}'),
+    label: Text(
+      'Créer · {kind}'.tr(context, {
+        'kind': kind.label.tr(context).toLowerCase(),
+      }),
+    ),
   );
 }
 
@@ -102,7 +107,7 @@ class CollectionCards extends ConsumerWidget {
                     const SizedBox(height: 8),
                     Text(
                       item.body.isEmpty
-                          ? 'Ajoutez des tâches pour avancer.'
+                          ? 'Ajoutez des tâches pour avancer.'.tr(context)
                           : item.body,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -122,16 +127,18 @@ class CollectionCards extends ConsumerWidget {
                       ],
                     ),
                     const SizedBox(height: 8),
-                    const Text(
-                      'Calcul : tâches liées terminées / tâches liées.',
-                      style: TextStyle(fontSize: 11),
+                    Text(
+                      'Calcul : tâches liées terminées / tâches liées.'.tr(
+                        context,
+                      ),
+                      style: const TextStyle(fontSize: 11),
                     ),
                     if (item.kind == ItemKind.project)
                       TextButton.icon(
                         onPressed: () =>
                             context.go('/tasks?project=${item.id}'),
                         icon: const Icon(Icons.arrow_forward, size: 15),
-                        label: const Text('Voir les tâches'),
+                        label: Text('Voir les tâches'.tr(context)),
                       ),
                   ],
                 ),

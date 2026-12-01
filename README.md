@@ -12,15 +12,20 @@ sans serveur, sans compte et sans IA obligatoire.
 
 ## Installer et transférer ses données
 
+Téléchargements : **[GitHub Releases](https://github.com/princeGedeon/prinxora/releases)**.
+Les assets n’apparaissent qu’après réussite des jobs de construction. Les noms
+indiquent le système et l’architecture ; ne pas installer un binaire d’un autre OS.
+
 **Windows** : lancer `dist/Prinxora-0.1.0-windows-x64-setup.exe` lorsqu’il a été
 généré, puis suivre l’assistant. Pour la version portable, extraire tout le ZIP
 et ouvrir `prinxora.exe` en conservant les dossiers qui l’accompagnent.
 
-**macOS / Linux** : voir le [guide d’installation par système](docs/installation.md).
-Le runner macOS est maintenant présent, mais aucun build Mac/Linux n’a encore
-été validé sur cette machine Windows. Il faut compiler sur l’OS cible ; un EXE
-Windows n’est pas installable sur Mac. Les instructions détaillent les builds
-`.app` et dossiers Linux complets, ainsi que les limites de signature.
+**macOS / Linux / Android** : voir le [guide d’installation par système](docs/installation.md).
+Le workflow de release construit un ZIP/DMG Mac, un tar.gz/deb Linux et un APK
+Android de test. Seuls les résultats réussis sont joints. Aucun build Mac/Linux
+n’est validé manuellement depuis cette machine Windows. Un EXE Windows n’est pas
+installable sur Mac. Les signatures/notarisation et tests sur appareil restent
+distincts d’une compilation CI réussie.
 
 **Exporter puis charger sur un autre appareil** :
 
@@ -42,6 +47,9 @@ Guide complet : [transfert manuel, formats et limites](docs/manual-transfer.md).
 
 ## Fonctionnel dans cette version
 
+- Langues par profil : français, anglais, italien et espagnol pour la navigation,
+  les actions et les principaux formulaires. Certains textes d’aide et messages
+  techniques restent en français ; voir [les limites de traduction](docs/languages.md).
 - Cinq palettes complètes : **Prinxora**, **Terre & Indigo**, **Forêt & Cuivre**,
   **Soleil & Océan**, **Néo**. Chacune existe en clair/sombre et suit éventuellement
   le système. Accent personnalisable, contrastes vérifiés et choix propre au profil.
@@ -140,6 +148,7 @@ importés. Un export n’est pas une connexion ni une synchronisation.
 - [Installation Windows/macOS/Linux/Android/iOS](docs/installation.md)
 - [Export et chargement manuel entre appareils](docs/manual-transfer.md)
 - [Assistant IA : état et architecture envisagée](docs/assistant-ai.md)
+- [Langues de l’interface](docs/languages.md)
 
 **L’assistant IA n’est pas encore implémenté.** La recommandation est un assistant
 Dart avec outils métier typés et validation des changements, sans backend

@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/widgets/components.dart';
+import '../../../core/l10n/app_strings.dart';
 import '../../pomodoro/controllers/focus_controller.dart';
 import '../../workspace/controllers/workspace_controller.dart';
 import '../../workspace/models/workspace_item.dart';
@@ -29,14 +30,15 @@ class DashboardScreen extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          DateFormat('EEEE d MMMM yyyy', 'fr_FR').format(DateTime.now()),
+          DateFormat.yMMMMEEEEd(Localizations.localeOf(context).toString())
+              .format(DateTime.now()),
           style: TextStyle(color: Theme.of(context).colorScheme.primary),
         ),
         const SizedBox(height: 10),
         PageHeading(
           store.name.isEmpty
               ? 'Faites de la place à vos ambitions.'
-              : 'Bonjour, ${store.name}.',
+              : 'Bonjour, {name}.'.tr(context, {'name': store.name}),
           'Une vue claire pour choisir la prochaine action. À votre rythme.',
           action: const AddItemButton(ItemKind.task),
         ),
@@ -80,15 +82,15 @@ class DashboardScreen extends ConsumerWidget {
                 children: [
                   Row(
                     children: [
-                      const Expanded(
+                      Expanded(
                         child: Text(
-                          'Vos prochaines actions',
-                          style: TextStyle(fontWeight: FontWeight.w600),
+                          'Vos prochaines actions'.tr(context),
+                          style: const TextStyle(fontWeight: FontWeight.w600),
                         ),
                       ),
                       TextButton(
                         onPressed: () => context.go('/tasks'),
-                        child: const Text('Tout voir'),
+                        child: Text('Tout voir'.tr(context)),
                       ),
                     ],
                   ),
@@ -110,7 +112,7 @@ class DashboardScreen extends ConsumerWidget {
                   const Icon(Icons.timelapse_rounded, size: 26),
                   const SizedBox(height: 16),
                   Text(
-                    'Un temps pour avancer',
+                    'Un temps pour avancer'.tr(context),
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: 24),
@@ -123,14 +125,16 @@ class DashboardScreen extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: 10),
-                  const Text(
-                    'Une seule chose à la fois. Les pauses comptent aussi.',
+                  Text(
+                    'Une seule chose à la fois. Les pauses comptent aussi.'.tr(
+                      context,
+                    ),
                   ),
                   const SizedBox(height: 20),
                   OutlinedButton.icon(
                     onPressed: () => context.go('/focus'),
                     icon: const Icon(Icons.play_arrow_rounded),
-                    label: const Text('Ouvrir le Pomodoro'),
+                    label: Text('Ouvrir le Pomodoro'.tr(context)),
                   ),
                 ],
               ),
@@ -152,7 +156,7 @@ class DashboardScreen extends ConsumerWidget {
         ),
         const SizedBox(height: 26),
         Text(
-          'Les projets qui vous portent',
+          'Les projets qui vous portent'.tr(context),
           style: Theme.of(context).textTheme.titleMedium,
         ),
         const SizedBox(height: 18),
@@ -198,7 +202,7 @@ class _Metric extends StatelessWidget {
                 ),
                 const SizedBox(height: 5),
                 Text(
-                  label,
+                  label.tr(context),
                   style: TextStyle(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
                     fontSize: 12,

@@ -96,8 +96,94 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  android:
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+      - name: Build test APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -f pubspec.yaml ]]; then root=.; else root=pilotresearch; fi
+          cd "$root"
+          flutter pub get --enforce-lockfile
+          flutter build apk --debug
+          version="$(sed -nE 's/^version: *([^+ ]+).*/\1/p' pubspec.yaml)"
+          mkdir -p "$GITHUB_WORKSPACE/android-output"
+          cp build/app/outputs/flutter-apk/app-debug.apk "$GITHUB_WORKSPACE/android-output/Prinxora-$version-android-test.apk"
+          cd "$GITHUB_WORKSPACE/android-output"
+          sha256sum *.apk > SHA256SUMS-android.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Prinxora-android-test
+          path: android-output/*
+          if-no-files-found: error
+
+  native:
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [macos, linux]
+    runs-on: ${{ matrix.platform == 'macos' && 'macos-latest' || 'ubuntu-24.04' }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+      - name: Linux dependencies
+        if: matrix.platform == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libstdc++-12-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+      - name: Build native package
+        shell: bash
+        env:
+          TARGET: ${{ matrix.platform }}
+        run: |
+          set -euo pipefail
+          if [[ -f pubspec.yaml ]]; then root=.; else root=pilotresearch; fi
+          cd "$root"
+          flutter pub get --enforce-lockfile
+          version="$(sed -nE 's/^version: *([^+ ]+).*/\1/p' pubspec.yaml)"
+          if [[ "$TARGET" == macos ]]; then
+            flutter build macos --release
+            mkdir -p dist
+            ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/Prinxora.app "dist/Prinxora-$version-macos-$(uname -m).zip"
+            stage="$(mktemp -d)"
+            trap 'rm -rf -- "$stage"' EXIT
+            ditto build/macos/Build/Products/Release/Prinxora.app "$stage/Prinxora.app"
+            ln -s /Applications "$stage/Applications"
+            hdiutil create -volname Prinxora -srcfolder "$stage" -ov -format UDZO "dist/Prinxora-$version-macos-$(uname -m).dmg"
+            shasum -a 256 dist/*.zip dist/*.dmg > dist/SHA256SUMS-macos.txt
+          else
+            flutter build linux --release
+            bash tool/package_linux.sh "$version"
+          fi
+          mkdir -p "$GITHUB_WORKSPACE/native-output"
+          cp dist/* "$GITHUB_WORKSPACE/native-output/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Prinxora-${{ matrix.platform }}
+          path: native-output/*
+          if-no-files-found: error
+
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: always() && startsWith(github.ref, 'refs/tags/v') && needs.windows.result == 'success'
     needs: windows
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -114,12 +200,42 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
+          ANDROID_RESULT: building-see-Actions
+          NATIVE_RESULT: building-see-Actions
         run: |
           set -euo pipefail
+          printf 'Prinxora local-first workspace.\n\nWindows build: success.\nAndroid test APK job: %s.\nmacOS/Linux jobs: %s.\n\nOnly successfully built files are attached. Android APK is debug-signed for testing, not Google Play. macOS packages are not notarized. Windows installer is not Authenticode-signed. No iOS installable IPA is provided.\n' "$ANDROID_RESULT" "$NATIVE_RESULT" > release-notes.md
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" release-files/* --clobber
           else
             extra=()
             if [[ "$TAG" == *-* ]]; then extra+=(--prerelease); fi
-            gh release create "$TAG" release-files/* --verify-tag --generate-notes --title "Prinxora $TAG" "${extra[@]}"
+            gh release create "$TAG" release-files/* --verify-tag --notes-file release-notes.md --title "Prinxora $TAG" "${extra[@]}"
           fi
+
+  publish_extra_assets:
+    if: always() && startsWith(github.ref, 'refs/tags/v') && needs.release.result == 'success'
+    needs: [release, android, native]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: Prinxora-*
+          path: release-files
+          merge-multiple: true
+      - name: Attach available native packages and report results
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          ANDROID_RESULT: ${{ needs.android.result }}
+          NATIVE_RESULT: ${{ needs.native.result }}
+        run: |
+          set -euo pipefail
+          gh release upload "$TAG" release-files/* --clobber
+          printf 'Prinxora local-first workspace.\n\nWindows build: success.\nAndroid test APK job: %s.\nmacOS/Linux jobs: %s.\n\nOnly successfully built files are attached. Android APK is debug-signed for testing, not Google Play. macOS packages are not notarized. Windows installer is not Authenticode-signed. No iOS installable IPA is provided.\n\nIncludes local profiles, five palettes, Pomodoro sounds and a first French/English/Italian/Spanish UI translation pass. AI and system notifications are not yet implemented.\n' "$ANDROID_RESULT" "$NATIVE_RESULT" > release-notes.md
+          gh release edit "$TAG" --notes-file release-notes.md

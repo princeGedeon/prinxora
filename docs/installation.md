@@ -4,6 +4,11 @@
 
 ## État des plateformes
 
+Les [releases GitHub](https://github.com/princeGedeon/prinxora/releases) contiennent
+uniquement les assets des jobs réussis. Vérifier la liste réelle avant de suivre
+une procédure : un asset absent signifie que sa construction n’a pas abouti ou
+n’a pas encore terminé. Les logs sont disponibles dans l’onglet Actions.
+
 | Système | État actuel |
 | --- | --- |
 | Windows x64 | Compilation locale vérifiée ; installateur Inno Setup et archive portable |
@@ -50,9 +55,10 @@ l’application dans Applications. Vérifier l’architecture indiquée dans le 
 Le build n’est pas notarisé. Ce workflow est préparé, mais n’a pas encore été
 exécuté sur GitHub : il peut nécessiter des corrections liées aux runners/plugins.
 
-Il n’existe pas encore de DMG/ZIP Mac validé joint à cette version Windows.
-Il faut compiler sur **un Mac**, ou utiliser plus tard un build macOS fourni
-par une release de confiance. Flutter et Xcode ne sont pas requis chez les
+Si le job macOS réussit, télécharger le **DMG ou ZIP macOS** de la release.
+Ouvrir le DMG et glisser **Prinxora.app** vers Applications, ou extraire le ZIP
+et copier l’application complète dans Applications. Ne pas utiliser un setup EXE.
+À défaut d’asset disponible, il faut compiler sur **un Mac**. Flutter et Xcode ne sont pas requis chez les
 utilisateurs d’une application déjà compilée.
 
 ### Compiler sur son Mac
@@ -97,7 +103,18 @@ Le même workflow manuel permet de choisir `linux` et d’obtenir une archive
 native en artifact **si le job réussit**. Il ne publie pas automatiquement une
 release et ne dispense pas de tester sur la distribution cible.
 
-Il n’y a pas encore d’AppImage/deb validé. Compiler sur la distribution cible,
+Si le job Linux réussit, un **deb Ubuntu 24.04 x64** et une archive tar.gz sont
+proposés. Pour le deb, depuis le dossier contenant le fichier :
+
+```bash
+sudo apt install ./Prinxora-0.1.0-linux-amd64.deb
+prinxora
+```
+
+Ce paquet dépend de glibc >=2.39 et n’est pas destiné aux distributions plus
+anciennes ou non Debian. L’archive doit aussi être compatible avec les
+bibliothèques système ; elle n’efface pas cette contrainte. Il n’y a pas d’AppImage
+universelle. À défaut d’asset compatible, compiler sur la distribution cible,
 avec Flutter 3.50.1 et ses dépendances desktop. Exemple de prérequis Ubuntu/Debian :
 
 ```bash
@@ -137,7 +154,18 @@ les environnements desktop ciblés.
 
 ## Android
 
-Pas encore d’APK de production distribué. Pour le développement, Android SDK,
+L’asset **`Prinxora-0.1.0-android-test.apk`**, lorsque le job réussit, est un APK
+de test signé avec une clé debug, pas un APK de production Google Play. Le
+télécharger sur le téléphone, autoriser ponctuellement l’installation depuis
+la source choisie, ouvrir le fichier puis confirmer l’installation. Pas besoin
+de Flutter chez l’utilisateur. Tester ensuite stockage, export et sons sur appareil.
+
+La clé debug d’un runner CI peut changer entre deux builds. Si Android refuse une
+mise à jour pour signature différente, sauvegarder d’abord les données en JSON
+avant toute désinstallation : désinstaller supprime les données locales de l’app.
+Une signature de production durable reste nécessaire avant distribution pérenne.
+
+Pour le développement, Android SDK,
 Java 17 compatible et l’outillage demandé par `flutter doctor` sont nécessaires.
 Le package de partage utilise AGP >=8.12.1 et Gradle >=8.13 ; le projet généré
 avec Flutter 3.50.1 doit être vérifié contre ces exigences lors du build Android.

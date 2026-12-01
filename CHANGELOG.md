@@ -2,6 +2,11 @@
 
 ## 0.1.0
 
+Choix de langue par profil : français, anglais, italien et espagnol. Traduction
+des contrôles et parcours principaux, dialogues système et dates localisés ;
+documentation des textes d’aide encore en français. Workflow de release étendu
+aux APK de test Android, archives natives Linux/macOS, paquet Debian et DMG.
+
 Cinq palettes complètes, mode clair/sombre indépendant, accent personnalisable,
 préférences par profil et contrôles de contraste. Sons Pomodoro originaux pour les
 trois fins de phase, choix de sonnerie, volume, mode silencieux et bouton de test.

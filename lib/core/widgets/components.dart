@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
 import '../../features/workspace/models/workspace_item.dart';
+import '../l10n/app_strings.dart';
 
 const accent = Color(0xFFB4A3FF);
 const mint = Color(0xFF6ACCB2);
@@ -14,9 +15,11 @@ IconData kindIcon(ItemKind kind) => switch (kind) {
   ItemKind.routine => Icons.repeat_rounded,
   ItemKind.event => Icons.event_outlined,
 };
-String dateLabel(DateTime? date) =>
-    date == null ? 'Sans date' : DateFormat('d MMM yyyy', 'fr_FR').format(date);
-String timeLabel(DateTime date) => DateFormat('HH:mm', 'fr_FR').format(date);
+String dateLabel(DateTime? date) => date == null
+    ? AppStrings(Locale(Intl.getCurrentLocale().split('_').first))
+          .text('Sans date')
+    : DateFormat.yMMMd().format(date);
+String timeLabel(DateTime date) => DateFormat.Hm().format(date);
 
 class Panel extends StatelessWidget {
   const Panel({
@@ -61,7 +64,7 @@ class PageHeading extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  title,
+                  title.tr(context),
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                     letterSpacing: -.8,
@@ -69,7 +72,7 @@ class PageHeading extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  subtitle,
+                  subtitle.tr(context),
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
@@ -110,18 +113,18 @@ class EmptyState extends StatelessWidget {
             ),
             const SizedBox(height: 18),
             Text(
-              title,
+              title.tr(context),
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 10),
-            Text(message, textAlign: TextAlign.center),
+            Text(message.tr(context), textAlign: TextAlign.center),
             if (onAdd != null) ...[
               const SizedBox(height: 20),
               FilledButton.icon(
                 onPressed: onAdd,
                 icon: const Icon(Icons.add, size: 18),
-                label: Text(label),
+                label: Text(label.tr(context)),
               ),
             ],
           ],
@@ -173,9 +176,13 @@ class ItemTile extends StatelessWidget {
       overflow: TextOverflow.ellipsis,
     ),
     trailing: item.priority == 2
-        ? const Tooltip(
-            message: 'Priorité haute',
-            child: Icon(Icons.flag_rounded, color: Color(0xFFE7AB82), size: 18),
+        ? Tooltip(
+            message: 'Priorité haute'.tr(context),
+            child: const Icon(
+              Icons.flag_rounded,
+              color: Color(0xFFE7AB82),
+              size: 18,
+            ),
           )
         : null,
     onTap: onOpen,
@@ -191,19 +198,19 @@ Future<bool> confirm(
     await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(title),
+        title: Text(title.tr(context)),
         content: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 460),
-          child: Text(message),
+          child: Text(message.tr(context)),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Annuler'),
+            child: Text('Annuler'.tr(context)),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(label),
+            child: Text(label.tr(context)),
           ),
         ],
       ),

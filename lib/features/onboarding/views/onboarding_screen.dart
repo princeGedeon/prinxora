@@ -3,9 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import '../../workspace/models/workspace_item.dart';
 import '../../workspace/controllers/workspace_controller.dart';
 import '../../../core/widgets/components.dart';
+import '../../../core/l10n/app_strings.dart';
 import '../../../core/widgets/brand_mark.dart';
 import '../controllers/proposal_builder.dart';
 import '../../profiles/views/profiles_dialog.dart';
+import '../../settings/views/language_panel.dart';
 
 class Onboarding extends StatefulWidget {
   const Onboarding({
@@ -65,8 +67,8 @@ class _OnboardingState extends State<Onboarding> {
       minLines: lines,
       maxLines: lines + 5,
       decoration: InputDecoration(
-        labelText: label,
-        hintText: hint,
+        labelText: label.tr(context),
+        hintText: hint.tr(context),
         alignLabelWithHint: true,
       ),
     ),
@@ -94,15 +96,17 @@ class _OnboardingState extends State<Onboarding> {
                     const Spacer(),
                     const ProfilesButton(),
                     const SizedBox(width: 8),
-                    const Flexible(
+                    Flexible(
                       child: Text(
-                        'Local · sans compte',
+                        'Local · sans compte'.tr(context),
                         textAlign: TextAlign.end,
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 36),
+                const SizedBox(height: 24),
+                const LanguagePanel(),
+                const SizedBox(height: 24),
                 LinearProgressIndicator(value: (step + 1) / 3, minHeight: 3),
                 const SizedBox(height: 28),
                 PageHeading(
@@ -169,7 +173,7 @@ class _OnboardingState extends State<Onboarding> {
                             title: Text(item.title),
                             subtitle: Text(
                               [
-                                item.kind.label,
+                                item.kind.label.tr(context),
                                 if (item.projectId != null) 'Projet lié',
                                 if (item.goalId != null) 'Objectif lié',
                               ].join(' · '),
@@ -213,19 +217,26 @@ class _OnboardingState extends State<Onboarding> {
                         });
                       },
                       icon: Icon(step == 2 ? Icons.check : Icons.arrow_forward),
-                      label: Text(step == 2 ? 'Créer mon espace' : 'Continuer'),
+                      label: Text(
+                        (step == 2 ? 'Créer mon espace' : 'Continuer').tr(
+                          context,
+                        ),
+                      ),
                     ),
                     if (step > 0)
                       OutlinedButton(
                         onPressed: () => setState(() => step--),
-                        child: const Text('Retour'),
+                        child: Text('Retour'.tr(context)),
                       ),
                     TextButton(
                       onPressed: widget.reconfigure
                           ? widget.onFinished
                           : () => finish(skip: true),
                       child: Text(
-                        widget.reconfigure ? 'Annuler' : 'Configurer plus tard',
+                        (widget.reconfigure
+                                ? 'Annuler'
+                                : 'Configurer plus tard')
+                            .tr(context),
                       ),
                     ),
                   ],

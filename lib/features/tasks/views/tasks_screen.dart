@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/widgets/components.dart';
+import '../../../core/l10n/app_strings.dart';
 import '../../workspace/controllers/workspace_controller.dart';
 import '../../workspace/models/workspace_item.dart';
 import '../../workspace/views/item_editor.dart';
@@ -52,10 +53,16 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: SegmentedButton<String>(
-                segments: const [
-                  ButtonSegment(value: 'list', label: Text('Liste')),
+                segments: [
+                  ButtonSegment(
+                    value: 'list',
+                    label: Text('Liste'.tr(context)),
+                  ),
                   ButtonSegment(value: 'kanban', label: Text('Kanban')),
-                  ButtonSegment(value: 'gantt', label: Text('Chronologie')),
+                  ButtonSegment(
+                    value: 'gantt',
+                    label: Text('Chronologie'.tr(context)),
+                  ),
                 ],
                 selected: {view},
                 onSelectionChanged: (v) => setState(() => view = v.first),
@@ -66,14 +73,20 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
               child: DropdownButtonFormField<String>(
                 initialValue: filter,
                 isExpanded: true,
-                decoration: const InputDecoration(labelText: 'Afficher'),
-                items: const [
+                decoration: InputDecoration(labelText: 'Afficher'.tr(context)),
+                items: [
                   DropdownMenuItem(
                     value: 'active',
-                    child: Text('À faire et en cours'),
+                    child: Text('À faire et en cours'.tr(context)),
                   ),
-                  DropdownMenuItem(value: 'done', child: Text('Terminées')),
-                  DropdownMenuItem(value: 'archived', child: Text('Archives')),
+                  DropdownMenuItem(
+                    value: 'done',
+                    child: Text('Terminées'.tr(context)),
+                  ),
+                  DropdownMenuItem(
+                    value: 'archived',
+                    child: Text('Archives'.tr(context)),
+                  ),
                 ],
                 onChanged: (v) => setState(() => filter = v!),
               ),
@@ -81,9 +94,9 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
             SizedBox(
               width: 240,
               child: TextField(
-                decoration: const InputDecoration(
-                  hintText: 'Filtrer les tâches',
-                  prefixIcon: Icon(Icons.search),
+                decoration: InputDecoration(
+                  hintText: 'Filtrer les tâches'.tr(context),
+                  prefixIcon: const Icon(Icons.search),
                 ),
                 onChanged: (v) => setState(() => query = v),
               ),
@@ -123,7 +136,7 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               Text(
-                                '${statusLabel(status)} (${values.where((v) => v.status == status).length})',
+                                '${statusLabel(status).tr(context)} (${values.where((v) => v.status == status).length})',
                                 style: const TextStyle(
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -188,7 +201,8 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
                                                           ) => DropdownMenuItem(
                                                             value: s,
                                                             child: Text(
-                                                              statusLabel(s),
+                                                              statusLabel(s)
+                                                                  .tr(context),
                                                               style:
                                                                   const TextStyle(
                                                                     fontSize:
@@ -212,10 +226,10 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
                                     ),
                                   ),
                               if (values.every((v) => v.status != status))
-                                const Padding(
+                                Padding(
                                   padding: EdgeInsets.symmetric(vertical: 50),
                                   child: Text(
-                                    'Déposez une tâche ici.',
+                                    'Déposez une tâche ici.'.tr(context),
                                     textAlign: TextAlign.center,
                                   ),
                                 ),

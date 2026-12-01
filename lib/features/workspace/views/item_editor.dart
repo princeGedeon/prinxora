@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/workspace_item.dart';
 import '../controllers/workspace_controller.dart';
 import '../../../core/widgets/components.dart';
+import '../../../core/l10n/app_strings.dart';
 
 Future<void> editItem(
   BuildContext context,
@@ -114,7 +115,7 @@ class _ItemEditorState extends State<ItemEditor> {
       return;
     }
     if (start != null && due != null && due!.isBefore(start!)) {
-      setState(() => error = 'La fin doit être après le début.');
+      setState(() => error = 'La fin doit être après le début.'.tr(context));
       return;
     }
     try {
@@ -166,7 +167,7 @@ class _ItemEditorState extends State<ItemEditor> {
     }
     return AlertDialog(
       title: Text(
-        '${widget.item == null ? 'Créer' : 'Modifier'} · ${widget.kind.label}',
+        '${(widget.item == null ? 'Créer' : 'Modifier').tr(context)} · ${widget.kind.label.tr(context)}',
       ),
       content: SizedBox(
         width: 580,
@@ -181,9 +182,9 @@ class _ItemEditorState extends State<ItemEditor> {
                   controller: title,
                   autofocus: true,
                   maxLength: 500,
-                  decoration: const InputDecoration(labelText: 'Titre'),
+                  decoration: InputDecoration(labelText: 'Titre'.tr(context)),
                   validator: (v) => v == null || v.trim().isEmpty
-                      ? 'Ajoutez un titre.'
+                      ? 'Ajoutez un titre.'.tr(context)
                       : null,
                 ),
                 const SizedBox(height: 12),
@@ -193,8 +194,8 @@ class _ItemEditorState extends State<ItemEditor> {
                   maxLines: 16,
                   decoration: InputDecoration(
                     labelText: widget.kind == ItemKind.note
-                        ? 'Contenu (texte / Markdown)'
-                        : 'Description et notes',
+                        ? 'Contenu (texte / Markdown)'.tr(context)
+                        : 'Description et notes'.tr(context),
                   ),
                 ),
                 const SizedBox(height: 18),
@@ -206,12 +207,14 @@ class _ItemEditorState extends State<ItemEditor> {
                       width: 240,
                       child: DropdownButtonFormField<String>(
                         initialValue: status,
-                        decoration: const InputDecoration(labelText: 'Statut'),
+                        decoration: InputDecoration(
+                          labelText: 'Statut'.tr(context),
+                        ),
                         items: ['todo', 'doing', 'done', 'archived']
                             .map(
                               (s) => DropdownMenuItem(
                                 value: s,
-                                child: Text(statusLabel(s)),
+                                child: Text(statusLabel(s).tr(context)),
                               ),
                             )
                             .toList(),
@@ -222,13 +225,22 @@ class _ItemEditorState extends State<ItemEditor> {
                       width: 240,
                       child: DropdownButtonFormField<int>(
                         initialValue: priority,
-                        decoration: const InputDecoration(
-                          labelText: 'Priorité',
+                        decoration: InputDecoration(
+                          labelText: 'Priorité'.tr(context),
                         ),
-                        items: const [
-                          DropdownMenuItem(value: 0, child: Text('Basse')),
-                          DropdownMenuItem(value: 1, child: Text('Normale')),
-                          DropdownMenuItem(value: 2, child: Text('Haute')),
+                        items: [
+                          DropdownMenuItem(
+                            value: 0,
+                            child: Text('Basse'.tr(context)),
+                          ),
+                          DropdownMenuItem(
+                            value: 1,
+                            child: Text('Normale'.tr(context)),
+                          ),
+                          DropdownMenuItem(
+                            value: 2,
+                            child: Text('Haute'.tr(context)),
+                          ),
                         ],
                         onChanged: (v) => setState(() => priority = v!),
                       ),
@@ -241,13 +253,13 @@ class _ItemEditorState extends State<ItemEditor> {
                   DropdownButtonFormField<String>(
                     initialValue: projectId ?? '',
                     isExpanded: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Projet lié (facultatif)',
+                    decoration: InputDecoration(
+                      labelText: 'Projet lié (facultatif)'.tr(context),
                     ),
                     items: [
-                      const DropdownMenuItem(
+                      DropdownMenuItem(
                         value: '',
-                        child: Text('Aucun projet'),
+                        child: Text('Aucun projet'.tr(context)),
                       ),
                       ...projects.map(
                         (p) => DropdownMenuItem(
@@ -265,13 +277,13 @@ class _ItemEditorState extends State<ItemEditor> {
                   DropdownButtonFormField<String>(
                     initialValue: goalId ?? '',
                     isExpanded: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Objectif lié (facultatif)',
+                    decoration: InputDecoration(
+                      labelText: 'Objectif lié (facultatif)'.tr(context),
                     ),
                     items: [
-                      const DropdownMenuItem(
+                      DropdownMenuItem(
                         value: '',
-                        child: Text('Aucun objectif'),
+                        child: Text('Aucun objectif'.tr(context)),
                       ),
                       ...goals.map(
                         (p) => DropdownMenuItem(
@@ -295,7 +307,7 @@ class _ItemEditorState extends State<ItemEditor> {
                         icon: const Icon(Icons.event, size: 18),
                         label: Text(
                           start == null
-                              ? 'Début facultatif'
+                              ? 'Début facultatif'.tr(context)
                               : '${dateLabel(start)} ${timeLabel(start!)}',
                         ),
                       ),
@@ -310,7 +322,7 @@ class _ItemEditorState extends State<ItemEditor> {
                         icon: const Icon(Icons.event_available, size: 18),
                         label: Text(
                           due == null
-                              ? 'Fin / échéance'
+                              ? 'Fin / échéance'.tr(context)
                               : '${dateLabel(due)} ${timeLabel(due!)}',
                         ),
                       ),
@@ -326,13 +338,13 @@ class _ItemEditorState extends State<ItemEditor> {
                   TextFormField(
                     controller: minutes,
                     keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(
-                      labelText: 'Durée estimée (minutes)',
+                    decoration: InputDecoration(
+                      labelText: 'Durée estimée (minutes)'.tr(context),
                     ),
                     validator: (v) {
                       final n = int.tryParse(v ?? '');
                       return n == null || n < 1 || n > 1440
-                          ? 'Durée entre 1 et 1 440 minutes.'
+                          ? 'Durée entre 1 et 1 440 minutes.'.tr(context)
                           : null;
                     },
                   ),
@@ -342,7 +354,7 @@ class _ItemEditorState extends State<ItemEditor> {
                         widget.kind == ItemKind.goal)) ...[
                   const SizedBox(height: 20),
                   Text(
-                    'Éléments liés',
+                    'Éléments liés'.tr(context),
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                   ...widget.store.items
@@ -392,13 +404,13 @@ class _ItemEditorState extends State<ItemEditor> {
               setState(() => status = 'archived');
               submit();
             },
-            child: const Text('Archiver'),
+            child: Text('Archiver'.tr(context)),
           ),
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Annuler'),
+          child: Text('Annuler'.tr(context)),
         ),
-        FilledButton(onPressed: submit, child: const Text('Enregistrer')),
+        FilledButton(onPressed: submit, child: Text('Enregistrer'.tr(context))),
       ],
     );
   }

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/widgets/async_action.dart';
 import '../../../core/widgets/components.dart';
+import '../../../core/l10n/app_strings.dart';
 import '../../settings/controllers/data_transfer_controller.dart';
 import '../../workspace/controllers/workspace_controller.dart';
 import '../../workspace/models/workspace_item.dart';
@@ -53,10 +54,13 @@ class _PlanningScreenState extends ConsumerState<PlanningScreen> {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             SegmentedButton<String>(
-              segments: const [
-                ButtonSegment(value: 'day', label: Text('Jour')),
-                ButtonSegment(value: 'week', label: Text('Semaine')),
-                ButtonSegment(value: 'month', label: Text('Mois')),
+              segments: [
+                ButtonSegment(value: 'day', label: Text('Jour'.tr(context))),
+                ButtonSegment(
+                  value: 'week',
+                  label: Text('Semaine'.tr(context)),
+                ),
+                ButtonSegment(value: 'month', label: Text('Mois'.tr(context))),
               ],
               selected: {view},
               onSelectionChanged: (v) => setState(() => view = v.first),
@@ -74,12 +78,12 @@ class _PlanningScreenState extends ConsumerState<PlanningScreen> {
             ),
             TextButton(
               onPressed: () => setState(() => date = dayOnly(DateTime.now())),
-              child: const Text('Aujourd’hui'),
+              child: Text('Aujourd’hui'.tr(context)),
             ),
             OutlinedButton.icon(
               onPressed: propose,
               icon: const Icon(Icons.auto_awesome_outlined, size: 18),
-              label: const Text('Proposer des créneaux'),
+              label: Text('Proposer des créneaux'.tr(context)),
             ),
             TextButton.icon(
               onPressed: () => runAction(context, () async {
@@ -89,7 +93,7 @@ class _PlanningScreenState extends ConsumerState<PlanningScreen> {
                 return path?.message;
               }),
               icon: const Icon(Icons.file_download_outlined, size: 18),
-              label: const Text('Exporter .ics'),
+              label: Text('Exporter .ics'.tr(context)),
             ),
           ],
         ),
@@ -133,7 +137,10 @@ class _PlanningScreenState extends ConsumerState<PlanningScreen> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Text(
-                          DateFormat('EEE d', 'fr_FR').format(day),
+                          DateFormat(
+                            'EEE d',
+                            Localizations.localeOf(context).toString(),
+                          ).format(day),
                           style: TextStyle(
                             fontWeight: FontWeight.w600,
                             color: day == dayOnly(DateTime.now())

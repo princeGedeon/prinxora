@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/widgets/components.dart';
+import '../../../core/l10n/app_strings.dart';
 import '../../workspace/controllers/workspace_controller.dart';
 import '../../workspace/models/workspace_item.dart';
 import '../../workspace/views/workspace_widgets.dart';
@@ -39,18 +40,18 @@ class FocusScreen extends ConsumerWidget {
                   SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
                     child: SegmentedButton<String>(
-                      segments: const [
+                      segments: [
                         ButtonSegment(
                           value: 'work',
-                          label: Text('Concentration'),
+                          label: Text('Concentration'.tr(context)),
                         ),
                         ButtonSegment(
                           value: 'short',
-                          label: Text('Pause courte'),
+                          label: Text('Pause courte'.tr(context)),
                         ),
                         ButtonSegment(
                           value: 'long',
-                          label: Text('Pause longue'),
+                          label: Text('Pause longue'.tr(context)),
                         ),
                       ],
                       selected: {state.phase},
@@ -95,8 +96,8 @@ class FocusScreen extends ConsumerWidget {
                             const SizedBox(height: 10),
                             Text(
                               state.running
-                                  ? 'Votre temps est protégé.'
-                                  : 'Prêt quand vous l’êtes.',
+                                  ? 'Votre temps est protégé.'.tr(context)
+                                  : 'Prêt quand vous l’êtes.'.tr(context),
                               style: const TextStyle(fontSize: 12),
                             ),
                           ],
@@ -118,12 +119,14 @@ class FocusScreen extends ConsumerWidget {
                         icon: Icon(
                           state.running ? Icons.pause : Icons.play_arrow,
                         ),
-                        label: Text(state.running ? 'Pause' : 'Démarrer'),
+                        label: Text(
+                          (state.running ? 'Pause' : 'Démarrer').tr(context),
+                        ),
                       ),
                       OutlinedButton.icon(
                         onPressed: () => perform(context, controller.reset),
                         icon: const Icon(Icons.restart_alt),
-                        label: const Text('Réinitialiser'),
+                        label: Text('Réinitialiser'.tr(context)),
                       ),
                       TextButton(
                         onPressed: state.running
@@ -133,7 +136,7 @@ class FocusScreen extends ConsumerWidget {
                                 builder: (_) =>
                                     const FocusConfigurationDialog(),
                               ),
-                        child: const Text('Durées et cycles'),
+                        child: Text('Durées et cycles'.tr(context)),
                       ),
                     ],
                   ),
@@ -142,13 +145,15 @@ class FocusScreen extends ConsumerWidget {
                     key: ValueKey(selected),
                     initialValue: selected,
                     isExpanded: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Tâche de cette session (facultatif)',
+                    decoration: InputDecoration(
+                      labelText: 'Tâche de cette session (facultatif)'.tr(
+                        context,
+                      ),
                     ),
                     items: [
-                      const DropdownMenuItem(
+                      DropdownMenuItem(
                         value: '',
-                        child: Text('Concentration libre'),
+                        child: Text('Concentration libre'.tr(context)),
                       ),
                       ...tasks.map(
                         (t) => DropdownMenuItem(
@@ -224,7 +229,7 @@ class _FocusConfigurationDialogState
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: const Text('Votre rythme'),
+    title: Text('Votre rythme'.tr(context)),
     content: SizedBox(
       width: 380,
       child: SingleChildScrollView(
@@ -245,7 +250,7 @@ class _FocusConfigurationDialogState
                         'Pause courte (min)',
                         'Pause longue (min)',
                         'Cycles avant pause longue',
-                      ][i],
+                      ][i].tr(context),
                     ),
                     validator: (v) {
                       final n = int.tryParse(v ?? '');
@@ -263,7 +268,7 @@ class _FocusConfigurationDialogState
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: const Text('Annuler'),
+        child: Text('Annuler'.tr(context)),
       ),
       FilledButton(
         onPressed: () {
@@ -278,7 +283,7 @@ class _FocusConfigurationDialogState
             Navigator.pop(context);
           });
         },
-        child: const Text('Enregistrer'),
+        child: Text('Enregistrer'.tr(context)),
       ),
     ],
   );
