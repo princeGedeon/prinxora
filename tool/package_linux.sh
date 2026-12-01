@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-version="${1:-0.2.0}"
+version="${1:-0.2.1}"
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?$ ]] || exit 2
 bundle="$(find build/linux -type d -path '*/release/bundle' -print -quit)"
 test -n "$bundle"

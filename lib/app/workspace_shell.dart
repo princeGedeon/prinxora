@@ -234,7 +234,7 @@ class _Sidebar extends StatelessWidget {
               ),
               SizedBox(height: 7),
               Text(
-                'SQLite local · version 0.2.0',
+                'SQLite local · version 0.2.1',
                 style: TextStyle(fontSize: 11),
               ),
             ],

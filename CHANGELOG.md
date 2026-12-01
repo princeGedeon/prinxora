@@ -1,5 +1,10 @@
 # Historique
 
+## 0.2.1
+
+Compilation Android avec le SDK 37 requis par le plugin de notifications.
+La version minimale d’Android et le format des données restent inchangés.
+
 ## 0.2.0
 
 Notifications système facultatives par profil : fin de phase Pomodoro,

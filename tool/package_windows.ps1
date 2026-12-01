@@ -1,4 +1,4 @@
-param([string]$Version = '0.2.0', [string]$InnoCompiler = '')
+param([string]$Version = '0.2.1', [string]$InnoCompiler = '')
 $ErrorActionPreference = 'Stop'
 if ($Version -notmatch '^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$') { throw 'Version invalide.' }
 $Root = Split-Path $PSScriptRoot -Parent

@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "com.example.prinxora"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications 23 requires API 37; min/target SDK remain independent.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
